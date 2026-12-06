@@ -1,6 +1,8 @@
 /* Videos del portal. Para sumar uno:
    - archivo en assets/video/ → { titulo, archivo, poster }
    - reel publicado en Instagram/TikTok/YouTube → { titulo, enlace, poster }
+   - formato: "horizontal" → video 16:9 a todo el ancho, sobre los reels
+   - oculto: true → queda preparado pero no se muestra
    El primero de la lista se muestra destacado. */
 window.KHISKA_VIDEOS = [
   {
@@ -22,6 +24,15 @@ window.KHISKA_VIDEOS = [
     titulo: "Una ruta completada hace florecer tu Khiska",
     archivo: "assets/video/v12-haz-florecer-tu-khiska.mp4",
     poster: "assets/video/poster-v12.jpg"
+  },
+  /* Spot horizontal (16:9, 42 s). Se muestra arriba de los reels, a todo el ancho.
+     Para publicarlo: deja el archivo y su póster en assets/video/ y cambia oculto a false. */
+  {
+    titulo: "Invierno Khiska · El Quisco",
+    archivo: "assets/video/invierno-khiska-el-quisco.mp4",
+    poster: "assets/video/poster-invierno-khiska.jpg",
+    formato: "horizontal",
+    oculto: true
   }
 ];
 

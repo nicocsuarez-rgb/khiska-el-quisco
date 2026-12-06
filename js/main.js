@@ -68,9 +68,20 @@
 
   /* ---------- Videos (js/videos.js) ---------- */
   var listaVideos = document.getElementById("lista-videos");
-  if (listaVideos && Array.isArray(window.KHISKA_VIDEOS) && window.KHISKA_VIDEOS.length) {
+  var videosVisibles = (window.KHISKA_VIDEOS || []).filter(function (v) { return !v.oculto; });
+  var cajaSpot = document.getElementById("video-spot");
+  var spots = videosVisibles.filter(function (v) { return v.formato === "horizontal" && v.archivo; });
+  var reels = videosVisibles.filter(function (v) { return v.formato !== "horizontal"; });
+  if (cajaSpot && spots.length) {
+    var escS = function (t) { return String(t || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    cajaSpot.innerHTML = spots.map(function (v) {
+      return '<figure class="video-card video-card--horizontal"><video controls playsinline preload="metadata"' + (v.poster ? ' poster="' + escS(v.poster) + '"' : "") + '><source src="' + escS(v.archivo) + '" type="video/mp4"></video><figcaption><strong>' + escS(v.titulo) + "</strong></figcaption></figure>";
+    }).join("");
+    cajaSpot.hidden = false;
+  }
+  if (listaVideos && reels.length) {
     var esc = function (t) { return String(t || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-    listaVideos.innerHTML = window.KHISKA_VIDEOS.map(function (v, i) {
+    listaVideos.innerHTML = reels.map(function (v, i) {
       var clase = "video-card" + (i === 0 ? " video-card--destacado" : "");
       var poster = v.poster ? ' poster="' + esc(v.poster) + '"' : "";
       var medio = v.archivo
@@ -79,10 +90,14 @@
           (v.poster ? '<img src="' + esc(v.poster) + '" alt="" loading="lazy">' : "") + '<span class="video-card__play" aria-hidden="true">▶</span><span class="visually-hidden">Ver video: ' + esc(v.titulo) + ' (se abre en otra pestaña)</span></a>';
       return '<figure class="' + clase + '">' + medio + '<figcaption><strong>' + esc(v.titulo) + "</strong></figcaption></figure>";
     }).join("");
+    /* El spot horizontal también pausa a los reels al reproducirse */
+    if (cajaSpot) cajaSpot.querySelectorAll("video").forEach(function (sv) {
+      sv.addEventListener("play", function () { listaVideos.querySelectorAll("video").forEach(function (o) { o.pause(); }); });
+    });
     /* El video que se reproduce toma protagonismo y pausa a los demás */
     listaVideos.querySelectorAll("video").forEach(function (vid) {
       vid.addEventListener("play", function () {
-        listaVideos.querySelectorAll("video").forEach(function (o) { if (o !== vid) o.pause(); });
+        document.querySelectorAll("#mira video").forEach(function (o) { if (o !== vid) o.pause(); });
         listaVideos.querySelectorAll(".video-card").forEach(function (c) { c.classList.toggle("video-card--activo", c.contains(vid)); });
         listaVideos.classList.add("videos--reproduciendo");
       });

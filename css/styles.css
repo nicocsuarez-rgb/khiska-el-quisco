@@ -884,3 +884,9 @@ html.lectura-facil .app-promo { grid-template-columns: 1fr; }
   .btn-lectura .texto-largo { display: none; }
   .marca small { white-space: nowrap; }
 }
+
+/* Spot horizontal (16:9) sobre los reels de Mira */
+.video-spot { margin-bottom: clamp(1.2rem, 3vw, 2rem); }
+.video-spot[hidden] { display: none !important; }
+.video-card--horizontal { max-width: 960px; margin: 0 auto; }
+.video-card--horizontal video { aspect-ratio: 16 / 9; width: 100%; display: block; background: var(--papel-2); object-fit: cover; }
