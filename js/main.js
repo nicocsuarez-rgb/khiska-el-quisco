@@ -41,11 +41,19 @@
     if (btnLectura) btnLectura.setAttribute("aria-pressed", String(activo));
   };
   aplicarLectura(store.get("khiska-lectura-facil") === "1");
+  /* En el inicio, al activar la lectura fácil se va directo a Lugares: la ficha queda a un toque */
+  var irALugares = function () {
+    var lugares = document.getElementById("panoramas");
+    if (!lugares) return;
+    var quietoL = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(function () { lugares.scrollIntoView({ behavior: quietoL ? "auto" : "smooth", block: "start" }); }, 60);
+  };
   if (btnLectura) {
     btnLectura.addEventListener("click", function () {
       var activo = !doc.classList.contains("lectura-facil");
       aplicarLectura(activo);
       store.set("khiska-lectura-facil", activo ? "1" : "0");
+      if (activo) irALugares();
     });
   }
 
@@ -54,7 +62,7 @@
     a.addEventListener("click", function (e) {
       e.preventDefault();
       if (!doc.classList.contains("lectura-facil") && btnLectura) btnLectura.click();
-      window.scrollTo(0, 0);
+      else irALugares();
     });
   });
 

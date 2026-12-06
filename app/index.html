@@ -114,7 +114,7 @@ p { margin: 0 0 .8em; }
 @keyframes escribir { to { stroke-dashoffset: 0; } }
 .inicio { text-align: center; padding-top: 6px; }
 .inicio__logo { width: 92%; margin: 0 auto; }
-.inicio__cactus { position: relative; width: 30%; max-width: 130px; margin: 4px auto 0; transform-origin: 50% 100%; animation: crecer 1.4s cubic-bezier(.2,.8,.2,1) .2s both, mecer 7s ease-in-out 1.8s infinite; }
+.inicio__cactus { position: relative; width: 30%; max-width: min(130px, 11svh); margin: 4px auto 0; transform-origin: 50% 100%; animation: crecer 1.4s cubic-bezier(.2,.8,.2,1) .2s both, mecer 7s ease-in-out 1.8s infinite; }
 .inicio__cactus img { width: 100%; }
 @keyframes crecer { from { transform: translateY(30%) scaleY(.6); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes mecer { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(1.6deg); } }
@@ -122,6 +122,16 @@ p { margin: 0 0 .8em; }
 .inicio h1 { font-size: 1.55rem; margin-top: 12px; }
 .inicio__frase { font-size: 1.05rem; color: var(--verde-tinta); font-weight: 500; margin-bottom: .3em; }
 .inicio__lema { color: var(--suave); font-size: .95rem; }
+.rutas-facil { text-align: left; margin: 14px 0 4px; }
+.rutas-facil h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.rutas-facil ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.rutas-facil button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 10px 12px; border-radius: 14px; border: 2px solid var(--linea); background: var(--tarjeta); cursor: pointer; text-align: left; }
+.rutas-facil img { width: 36px; height: 36px; object-fit: contain; flex: none; }
+.rutas-facil b { display: block; color: var(--verde-tinta); }
+.rutas-facil span span { font-size: .85rem; color: var(--tinta); }
+.accesos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 2px 0 10px; }
+.acceso { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 8px 8px; white-space: nowrap; font-size: .95rem; border-radius: 14px; border: 1.5px solid var(--linea); background: var(--tarjeta); color: var(--verde-tinta); font-weight: 500; cursor: pointer; }
+.acceso svg { width: 20px; height: 20px; color: var(--verde); flex: none; }
 .progreso { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding: 12px 14px; background: var(--tarjeta); border: 1px solid var(--linea); border-radius: var(--radio); box-shadow: var(--sombra); text-align: left; cursor: pointer; width: 100%; }
 .progreso__flores { display: flex; gap: 2px; flex: none; }
 .progreso__flores img { width: 22px; height: 22px; object-fit: contain; }
@@ -304,7 +314,7 @@ html.facil .jardin { grid-template-columns: repeat(2, 1fr); }
     <header class="barra" id="barra">
       <button class="icono" id="volver" type="button" aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <h1 class="barra__titulo" id="titulo">Khiska</h1>
-      <button class="icono" id="sonido" type="button" aria-pressed="true" aria-label="Sonido de la flor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="onda" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="mudo" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+      <button class="icono" id="sonido" type="button" aria-pressed="true" aria-label="Sonido y vibración"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="onda" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="mudo" d="M16 9l5 6M21 9l-5 6"/></svg></button>
       <button class="icono" id="facil" type="button" aria-pressed="false" aria-label="Lectura fácil">Aa</button>
     </header>
     <p class="acto-app" id="acto-app" hidden><img id="acto-app-icono" src="" alt="" width="96" height="96"><span id="acto-app-texto"></span></p>
@@ -354,6 +364,9 @@ html.facil .jardin { grid-template-columns: repeat(2, 1fr); }
   /* ---------- Estado (solo en este teléfono) ---------- */
   var CLAVE = "khiska-app-v2";
   var E = cargar();
+  /* Lectura fácil compartida con el portal (misma clave en el mismo sitio) */
+  var CLAVE_FACIL = "khiska-lectura-facil";
+  try { var lf = localStorage.getItem(CLAVE_FACIL); if (lf === "1" || lf === "0") E.facil = lf === "1"; } catch (e) {}
   function nuevo() { return { intereses: [], progreso: {}, facil: false, sonido: true, ruta: null }; }
   function cargar() { try { var v = JSON.parse(localStorage.getItem(CLAVE)); return v ? Object.assign(nuevo(), v) : nuevo(); } catch (e) { return nuevo(); } }
   function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (e) {} }
@@ -401,7 +414,7 @@ html.facil .jardin { grid-template-columns: repeat(2, 1fr); }
         g.gain.exponentialRampToValueAtTime(.0001, t + i * .1 + 1); o.connect(g); g.connect(actx.destination);
         o.start(t + i * .1); o.stop(t + i * .1 + 1.1);
       });
-      if (navigator.vibrate) navigator.vibrate([30, 60, 30]);
+      if (navigator.vibrate) navigator.vibrate([30, 60, 30]); /* acorde() ya sale si el sonido está apagado */
     } catch (e) {}
   }
   function aviso(msg) {
@@ -422,7 +435,10 @@ html.facil .jardin { grid-template-columns: repeat(2, 1fr); }
       '<div class="inicio__cactus"><img src="' + IMG + 'cactus-khiska-una-flor.webp" alt="Khiska, un cactus ilustrado con una flor abierta" width="458" height="730"><span class="secreto" data-secreto></span></div>' +
       '<div class="cascada"><h2 class="inicio__h1" style="font-size:1.5rem;margin-top:10px">Donde la naturaleza tiene nombre.</h2>' +
       '<p class="inicio__frase">Una espina que pincha tu curiosidad, un camino por El Quisco y una flor que guarda lo que viviste.</p>' +
+      '<div class="accesos"><button class="acceso" type="button" data-ir="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Agenda</button>' +
+      '<button class="acceso" type="button" data-ir="propon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Propón un lugar</button></div>' +
       '<p class="inicio__lema">Khiska es tu cactus: cada ruta que completas abre una de sus flores.</p>' +
+      (E.facil ? '<div class="rutas-facil"><h3>Elige una ruta</h3><ul>' + ordenadas().map(function (r) { var e = estado(r.id); return '<li><button type="button" data-ruta="' + r.id + '"><img src="' + flor(e) + '" alt=""><span><b>' + esc(r.nombre) + '</b><span>' + TXT[e] + '</span></span></button></li>'; }).join("") + '</ul></div>' : "") +
       '<div class="acciones"><button class="btn btn--bloque btn--brillo" type="button" data-ir="intereses">Comienza a explorar</button>' +
       '<button class="btn btn--sec btn--bloque" type="button" data-ir="rutas">Ver todas las rutas</button></div>' +
       '<button class="progreso" type="button" data-ir="mi"><span class="progreso__flores">' +
@@ -493,7 +509,8 @@ html.facil .jardin { grid-template-columns: repeat(2, 1fr); }
         '<div class="rutas"><button class="ruta" type="button" data-ruta="' + s.id + '"><img class="ruta__img" src="' + IMG + 'territorio-' + s.id + '-card.webp" alt=""><span class="ruta__etiqueta">' + esc(s.etiqueta) + '</span><span class="ruta__flor"><img src="' + flor(estado(s.id)) + '" alt=""></span><span class="ruta__cuerpo"><h3>' + esc(s.nombre) + '</h3><p>' + esc(s.bajada) + '</p></span></button></div>'
         : '<p class="suave">Recorriste las siete rutas. Propón un lugar nuevo para que el jardín siga creciendo.</p>') +
       '<div class="caja"><h3>Cada mes, algo distinto</h3><p class="suave chico" style="margin:0">Revisa la agenda y suma tu próxima visita a tu calendario.</p></div>' +
-      '<div class="acciones"><button class="btn btn--bloque" type="button" data-ir="agenda">Ver la agenda</button><button class="btn btn--sec btn--bloque" type="button" data-ir="propon">Propón un lugar</button></div></section>';
+      (s ? '<div class="acciones"><button class="btn btn--bloque btn--brillo" type="button" data-agendar="' + s.id + '">Agendar esta ruta</button></div>' : "") +
+      '<div class="acciones"><button class="btn btn--sec btn--bloque" type="button" data-ir="agenda">Ver la agenda</button><button class="btn btn--sec btn--bloque" type="button" data-ir="propon">Propón un lugar</button></div></section>';
   } };
   V.agenda = { titulo: "Agenda", html: function () {
     var MESES = [["Julio", "Despertar", "El Quisco no termina en la playa. Un mes para mirar la comuna con otros ojos y elegir qué descubrir primero.", "capullo"],
@@ -542,7 +559,7 @@ html.facil .jardin { grid-template-columns: repeat(2, 1fr); }
     $("#acto-app-icono").src = "../assets/icons/" + ACTOS[n].icono + ".webp";
     $("#acto-app-texto").textContent = ACTOS[n].nombre;
     /* Al entrar a un acto nuevo, una pausa breve que lo presenta (salvo en la flor, que tiene su propio momento) */
-    if (n > actoVisto && id !== "flor" && !quieto) {
+    if (n > actoVisto && id !== "flor" && !quieto && !E.facil) {
       var tr = document.createElement("div");
       tr.className = "transicion"; tr.setAttribute("data-acto", n); tr.setAttribute("role", "status");
       tr.innerHTML = '<div><img src="../assets/icons/' + ACTOS[n].icono + '.webp" alt=""><b>' + ACTOS[n].nombre + "</b><span>" + ACTOS[n].frase + "</span></div>";
@@ -587,7 +604,7 @@ html.facil .jardin { grid-template-columns: repeat(2, 1fr); }
     var capa = document.createElement("div"); capa.className = "escaner"; capa.setAttribute("role", "status");
     capa.innerHTML = '<div><div class="escaner__marco"><img src="' + flor(p.paso === 0 ? "parcial" : "abierta") + '" alt=""></div><p id="esc-txt">Apunta al código Khiska…</p></div>';
     app.appendChild(capa);
-    setTimeout(function () { capa.classList.add("escaner--listo"); $("#esc-txt").textContent = "¡Código leído!"; if (navigator.vibrate) navigator.vibrate(30); }, quieto ? 50 : 1300);
+    setTimeout(function () { capa.classList.add("escaner--listo"); $("#esc-txt").textContent = "¡Código leído!"; if (navigator.vibrate && E.sonido !== false) navigator.vibrate(30); }, quieto ? 50 : 1300);
     setTimeout(function () {
       capa.remove(); p.paso = Math.min(PASOS.length, p.paso + 1); E.progreso[r.id] = p; guardar();
       if (p.paso === 1) aviso("¡Tu flor empezó a abrirse!");
@@ -636,6 +653,11 @@ html.facil .jardin { grid-template-columns: repeat(2, 1fr); }
     }
     if (t.id === "menu-boton") { menu(t.getAttribute("aria-expanded") !== "true"); return; }
     if (t.id === "agendar") { agendar(); return; }
+    if (t.hasAttribute("data-agendar")) {
+      E.ruta = t.getAttribute("data-agendar"); guardar(); ir("agenda");
+      var f = $("#fecha"); if (f) { f.closest(".agenda-form").scrollIntoView({ block: "start", behavior: quieto ? "auto" : "smooth" }); f.focus({ preventScroll: true }); }
+      return;
+    }
     if (t.hasAttribute("data-mes")) { mesApp = +t.getAttribute("data-mes"); var fl = $("#flora"); fl.outerHTML = floracionHTML(); var b = $('[data-mes="' + mesApp + '"]'); if (b) { b.focus(); b.scrollIntoView({ inline: "center", block: "nearest" }); } return; }
     if (t.hasAttribute("data-ir")) { ir(t.getAttribute("data-ir")); return; }
     if (t.hasAttribute("data-ruta")) { E.ruta = t.getAttribute("data-ruta"); guardar(); ir("ficha"); return; }
@@ -649,8 +671,14 @@ html.facil .jardin { grid-template-columns: repeat(2, 1fr); }
     if (t.hasAttribute("data-escanear")) { escanear(); return; }
     if (t.hasAttribute("data-completar")) { var p = prog(E.ruta); p.hecha = true; E.progreso[E.ruta] = p; guardar(); ir("flor"); return; }
     if (t.id === "volver") { var a = hist.pop(); ir(a || "inicio", true); return; }
-    if (t.id === "sonido") { E.sonido = E.sonido === false; guardar(); aplicarSonido(); aviso(E.sonido ? "Sonido de la flor activado" : "Sonido de la flor silenciado"); return; }
-    if (t.id === "facil") { E.facil = !E.facil; guardar(); aplicarFacil(); aviso(E.facil ? "Lectura fácil activada" : "Lectura fácil desactivada"); }
+    if (t.id === "sonido") { E.sonido = E.sonido === false; guardar(); aplicarSonido(); aviso(E.sonido ? "Sonido y vibración activados" : "Sonido y vibración apagados"); return; }
+    if (t.id === "facil") {
+      E.facil = !E.facil; guardar();
+      try { localStorage.setItem(CLAVE_FACIL, E.facil ? "1" : "0"); } catch (e) {}
+      aplicarFacil();
+      if (actual === "inicio") ir("inicio", true);
+      aviso(E.facil ? "Lectura fácil activada" : "Lectura fácil desactivada");
+    }
   });
   document.addEventListener("submit", function (ev) {
     if (ev.target.id !== "form") return;

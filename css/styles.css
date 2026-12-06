@@ -876,3 +876,11 @@ html.lectura-facil .app-promo { grid-template-columns: 1fr; }
 .acto-marca--2 { color: var(--teja); }
 .acto-marca--3 { color: var(--rosa-tinta); }
 @media print { .acto, .acto-marca { display: none !important; } }
+
+/* Menú con "Propón un lugar": sin cortes de línea en anchos intermedios */
+.nav__lista a { white-space: nowrap; }
+@media (min-width: 941px) and (max-width: 1180px) {
+  .nav__lista a { padding: .5em .5em; font-size: .92rem; }
+  .btn-lectura .texto-largo { display: none; }
+  .marca small { white-space: nowrap; }
+}
