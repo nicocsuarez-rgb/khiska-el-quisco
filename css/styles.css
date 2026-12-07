@@ -890,3 +890,11 @@ html.lectura-facil .app-promo { grid-template-columns: 1fr; }
 .video-spot[hidden] { display: none !important; }
 .video-card--horizontal { max-width: 960px; margin: 0 auto; }
 .video-card--horizontal video { aspect-ratio: 16 / 9; width: 100%; display: block; background: var(--papel-2); object-fit: cover; }
+
+/* Descargable de la Agenda: Calendario de Floración */
+.descarga { display: flex; align-items: center; gap: 1rem; max-width: 520px; padding: .9rem; border-radius: var(--radio); background: var(--tarjeta); border: 1px solid var(--linea); box-shadow: var(--sombra); text-decoration: none; color: var(--verde-tinta); transition: transform .25s, box-shadow .25s; }
+.descarga img { width: 96px; height: auto; flex: none; border-radius: 6px; box-shadow: 0 4px 12px -6px rgba(30, 30, 30, .35); }
+.descarga__texto { display: flex; flex-direction: column; gap: .25rem; }
+.descarga__texto strong { font-size: 1.05rem; }
+.descarga__texto span { color: var(--verde-oscuro); text-decoration: underline; text-underline-offset: .18em; font-size: .95rem; }
+@media (hover: hover) { .descarga:hover { transform: translateY(-3px); box-shadow: 0 2px 0 rgba(30,30,30,.03), 0 18px 34px -18px rgba(52,80,31,.5); color: var(--verde-tinta); } }

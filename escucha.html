@@ -29,6 +29,9 @@
   .qr h1 { font-size: clamp(2rem, 9vw, 3rem); margin: 0; }
   .qr__bajada { font-size: 1.1rem; color: var(--texto-suave); margin: 0; max-width: 32ch; }
   .qr .escucha { width: 100%; margin: .5rem 0; }
+  .qr__video { margin: .2rem 0 .4rem; display: flex; flex-direction: column; align-items: center; gap: .6rem; width: 100%; }
+  .qr__video video { display: block; width: auto; max-width: 100%; height: min(64svh, 600px); aspect-ratio: 9 / 16; object-fit: cover; border-radius: 18px; background: var(--papel-2); box-shadow: 0 20px 40px -22px rgba(38, 59, 23, .6); }
+  .qr__video figcaption { font-weight: 600; color: var(--verde-tinta); font-size: 1.05rem; }
   .qr__acciones { display: flex; flex-direction: column; gap: .6rem; width: 100%; max-width: 360px; }
   .qr__acciones .btn { width: 100%; }
   .qr__pie { text-align: center; font-size: .8rem; color: var(--texto-suave); padding: 0 var(--gutter) 1.2rem; margin: 0; }
@@ -42,6 +45,12 @@
   <div class="qr__centro">
     <span class="qr__acto"><img src="assets/icons/icono-espina.webp" alt="" width="96" height="96">1 · La espina</span>
     <h1>Esto también es El Quisco.</h1>
+    <figure class="qr__video">
+      <video controls playsinline preload="metadata" poster="assets/video/poster-asi-suena-el-batro.jpg" width="1080" height="1920" aria-describedby="qr-video-texto">
+        <source src="assets/video/asi-suena-el-batro.mp4" type="video/mp4">
+      </video>
+      <figcaption id="qr-video-texto">Así suena El Batro. Apaga el ruido de la ciudad.</figcaption>
+    </figure>
     <p class="qr__bajada">El mar en las rocas, las aves de quebrada y la brisa. El Quisco no termina en la playa.</p>
     <section class="escucha" data-escucha="el-quisco" data-grande data-sin-titulo hidden aria-label="Escucha El Quisco"></section>
     <div class="qr__acciones">

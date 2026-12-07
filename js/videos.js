@@ -25,6 +25,11 @@ window.KHISKA_VIDEOS = [
     archivo: "assets/video/v12-haz-florecer-tu-khiska.mp4",
     poster: "assets/video/poster-v12.jpg"
   },
+  {
+    titulo: "Así suena El Batro",
+    archivo: "assets/video/asi-suena-el-batro.mp4",
+    poster: "assets/video/poster-asi-suena-el-batro.jpg"
+  },
   /* Spot horizontal (16:9, 42 s). Se muestra arriba de los reels, a todo el ancho.
      Para publicarlo: deja el archivo y su póster en assets/video/ y cambia oculto a false. */
   {
